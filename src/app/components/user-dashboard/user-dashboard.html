@@ -1,0 +1,63 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>User Dashboard</h1>
+    <button
+      class="btn-add-user"
+      (click)="openUserForm()"
+      [disabled]="isLoading"
+    >
+      <span *ngIf="!isLoading">+ Add User</span>
+      <span *ngIf="isLoading" class="btn-spinner"></span>
+    </button>
+  </header>
+
+  <div class="dashboard-content">
+    <!-- User Table Section -->
+    <section class="table-section">
+      <h2>Users</h2>
+      <div class="table-container">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users; let i = index" class="table-row" [style.animation-delay]="i * 0.05 + 's'">
+              <td class="user-name">{{ user.name }}</td>
+              <td class="user-email">{{ user.email }}</td>
+              <td class="user-role">
+                <span [class]="'role-badge ' + getRoleClass(user.role)">
+                  {{ user.role }}
+                </span>
+              </td>
+            </tr>
+            <tr *ngIf="users.length === 0" class="empty-row">
+              <td colspan="3">No users found</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Chart Section -->
+    <section class="chart-section">
+      <h2>Role Distribution</h2>
+      <div class="chart-container">
+        <div *ngIf="isChartLoading" class="chart-loading">
+          <div class="spinner"></div>
+          <p>Loading chart...</p>
+        </div>
+        <canvas
+          #chartCanvas
+          [style.display]="isChartLoading ? 'none' : 'block'"
+        ></canvas>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Lazy Loaded Modal Container -->
+<ng-container #modalOutlet></ng-container>
